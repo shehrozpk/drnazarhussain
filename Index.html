@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dr. Nazar Hussain - Brain & Spine Consultation</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Noto+Nastaliq+Urdu:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --deep-teal: #0a5c5c;
+    --teal: #0d7377;
+    --light-teal: #14a085;
+    --gold: #c8960c;
+    --gold-light: #f0c040;
+    --cream: #fdf6e3;
+    --dark: #1a2a2a;
+    --text-mid: #2d4a4a;
+  }
+
+  body {
+    background: #2a2a2a;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+    padding: 30px 20px;
+    font-family: 'Noto Nastaliq Urdu', 'Amiri', serif;
+  }
+
+  .flyer {
+    width: 794px;
+    min-height: 1123px;
+    background: var(--cream);
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 20px 80px rgba(0,0,0,0.6);
+  }
+
+  /* Decorative background geometry */
+  .flyer::before {
+    content: '';
+    position: absolute;
+    top: -80px; left: -80px;
+    width: 320px; height: 320px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(13,115,119,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .flyer::after {
+    content: '';
+    position: absolute;
+    bottom: -60px; right: -60px;
+    width: 280px; height: 280px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(200,150,12,0.1) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  /* === HEADER === */
+  .header {
+    background: linear-gradient(135deg, var(--deep-teal) 0%, var(--teal) 50%, #0f8a8a 100%);
+    padding: 0;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .header-pattern {
+    position: absolute;
+    inset: 0;
+    background-image:
+      repeating-linear-gradient(45deg, rgba(255,255,255,0.03) 0px, rgba(255,255,255,0.03) 1px, transparent 1px, transparent 20px),
+      repeating-linear-gradient(-45deg, rgba(255,255,255,0.03) 0px, rgba(255,255,255,0.03) 1px, transparent 1px, transparent 20px);
+  }
+
+  .header-top {
+    background: var(--gold);
+    padding: 8px 24px;
+    text-align: center;
+    font-size: 13px;
+    color: var(--dark);
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    font-family: 'Amiri', serif;
+  }
+
+  .bismillah {
+    text-align: center;
+    padding: 22px 20px 10px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .bismillah span {
+    font-family: 'Amiri', serif;
+    font-size: 28px;
+    color: rgba(255,255,255,0.9);
+    letter-spacing: 2px;
+  }
+
+  .header-main {
+    padding: 10px 40px 30px;
+    text-align: center;
+    position: relative;
+    z-index: 1;
+  }
+
+  .specialty-badge {
+    display: inline-block;
+    border: 1.5px solid rgba(255,255,255,0.3);
+    border-radius: 30px;
+    padding: 5px 20px;
+    color: rgba(255,255,255,0.8);
+    font-size: 14px;
+    margin-bottom: 14px;
+    font-family: 'Amiri', serif;
+    letter-spacing: 0.5px;
+  }
+
+  .header-title {
+    color: white;
+    font-size: 22px;
+    font-family: 'Amiri', serif;
+    font-weight: 400;
+    margin-bottom: 6px;
+    opacity: 0.9;
+  }
+
+  .doctor-name {
+    color: white;
+    font-size: 42px;
+    font-family: 'Noto Nastaliq Urdu', serif;
+    font-weight: 700;
+    line-height: 1.4;
+    text-shadow: 0 2px 20px rgba(0,0,0,0.3);
+    margin-bottom: 4px;
+  }
+
+  .doctor-title {
+    color: var(--gold-light);
+    font-size: 20px;
+    font-family: 'Amiri', serif;
+    font-weight: 700;
+    margin-bottom: 16px;
+  }
+
+  .experience-strip {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 6px;
+    padding: 10px 22px;
+  }
+
+  .experience-strip .star { color: var(--gold-light); font-size: 18px; }
+  .experience-strip .exp-text {
+    color: white;
+    font-family: 'Amiri', serif;
+    font-size: 17px;
+    font-weight: 700;
+  }
+
+  /* === GOLD DIVIDER === */
+  .gold-divider {
+    height: 5px;
+    background: linear-gradient(90deg, transparent, var(--gold), var(--gold-light), var(--gold), transparent);
+  }
+
+  /* === BODY === */
+  .body {
+    padding: 32px 50px 28px;
+  }
+
+  .info-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-bottom: 22px;
+  }
+
+  .info-card {
+    background: white;
+    border-radius: 10px;
+    padding: 20px 22px;
+    border-top: 4px solid var(--teal);
+    box-shadow: 0 3px 15px rgba(13,115,119,0.1);
+    text-align: right;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .info-card::before {
+    content: '';
+    position: absolute;
+    bottom: -20px; left: -20px;
+    width: 80px; height: 80px;
+    border-radius: 50%;
+    background: rgba(13,115,119,0.05);
+  }
+
+  .info-card.gold-top { border-top-color: var(--gold); }
+  .info-card.gold-top::before { background: rgba(200,150,12,0.05); }
+
+  .card-icon {
+    font-size: 28px;
+    margin-bottom: 6px;
+    display: block;
+  }
+
+  .card-label {
+    font-size: 12px;
+    color: #888;
+    font-family: 'Amiri', serif;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 4px;
+    display: block;
+  }
+
+  .card-value {
+    font-size: 20px;
+    color: var(--dark);
+    font-family: 'Noto Nastaliq Urdu', serif;
+    font-weight: 700;
+    line-height: 1.5;
+  }
+
+  .card-sub {
+    font-size: 14px;
+    color: var(--text-mid);
+    font-family: 'Amiri', serif;
+    margin-top: 2px;
+  }
+
+  /* Fee card special */
+  .fee-card {
+    background: linear-gradient(135deg, var(--deep-teal), var(--teal));
+    border-radius: 10px;
+    padding: 24px;
+    text-align: center;
+    margin-bottom: 20px;
+    box-shadow: 0 6px 25px rgba(13,115,119,0.3);
+  }
+
+  .fee-label {
+    color: rgba(255,255,255,0.7);
+    font-size: 14px;
+    font-family: 'Amiri', serif;
+    display: block;
+    margin-bottom: 4px;
+  }
+
+  .fee-amount {
+    color: var(--gold-light);
+    font-size: 48px;
+    font-family: 'Amiri', serif;
+    font-weight: 700;
+    line-height: 1.1;
+  }
+
+  .fee-note {
+    color: rgba(255,255,255,0.7);
+    font-size: 13px;
+    font-family: 'Amiri', serif;
+    margin-top: 4px;
+  }
+
+  /* Booking section */
+  .booking-section {
+    background: white;
+    border-radius: 10px;
+    padding: 22px 24px;
+    margin-bottom: 20px;
+    border-right: 5px solid var(--gold);
+    box-shadow: 0 3px 15px rgba(0,0,0,0.07);
+    text-align: right;
+  }
+
+  .section-title {
+    font-size: 20px;
+    color: var(--deep-teal);
+    font-family: 'Noto Nastaliq Urdu', serif;
+    font-weight: 700;
+    margin-bottom: 12px;
+  }
+
+  .booking-steps {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .step {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-direction: row-reverse;
+  }
+
+  .step-num {
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    background: var(--teal);
+    color: white;
+    font-size: 13px;
+    font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    font-family: 'Amiri', serif;
+  }
+
+  .step-text {
+    font-size: 17px;
+    color: var(--text-mid);
+    font-family: 'Noto Nastaliq Urdu', serif;
+  }
+
+  /* Contact */
+  .contact-row {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 20px;
+  }
+
+  .contact-card {
+    flex: 1;
+    background: white;
+    border-radius: 10px;
+    padding: 16px 18px;
+    text-align: center;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.07);
+    border-bottom: 3px solid var(--teal);
+  }
+
+  .contact-card.gold-border { border-bottom-color: var(--gold); }
+
+  .contact-icon { font-size: 22px; margin-bottom: 4px; }
+
+  .contact-label {
+    font-size: 12px;
+    color: #888;
+    font-family: 'Amiri', serif;
+    display: block;
+    margin-bottom: 4px;
+  }
+
+  .contact-number {
+    font-size: 22px;
+    color: var(--deep-teal);
+    font-weight: 700;
+    font-family: 'Amiri', serif;
+    direction: ltr;
+    letter-spacing: 1px;
+  }
+
+  .contact-who {
+    font-size: 13px;
+    color: #999;
+    font-family: 'Amiri', serif;
+    margin-top: 2px;
+    font-family: 'Noto Nastaliq Urdu', serif;
+  }
+
+  /* Online banner */
+  .online-banner {
+    background: linear-gradient(135deg, #1a6b3a, #228B5C);
+    border-radius: 10px;
+    padding: 16px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    margin-bottom: 20px;
+    flex-direction: row-reverse;
+  }
+
+  .online-icon { font-size: 30px; }
+
+  .online-text {
+    text-align: right;
+  }
+
+  .online-title {
+    color: white;
+    font-size: 19px;
+    font-family: 'Noto Nastaliq Urdu', serif;
+    font-weight: 700;
+    display: block;
+    margin-bottom: 2px;
+  }
+
+  .online-sub {
+    color: rgba(255,255,255,0.8);
+    font-size: 15px;
+    font-family: 'Amiri', serif;
+  }
+
+  .online-keyword {
+    background: white;
+    color: #1a6b3a;
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-size: 18px;
+    font-weight: 700;
+    font-family: 'Amiri', serif;
+    letter-spacing: 1px;
+    flex-shrink: 0;
+  }
+
+  /* Services section */
+  .services-section {
+    background: white;
+    border-radius: 10px;
+    padding: 22px 24px;
+    margin-bottom: 20px;
+    box-shadow: 0 3px 15px rgba(0,0,0,0.07);
+    border-top: 4px solid var(--deep-teal);
+  }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 10px;
+    margin-top: 14px;
+  }
+
+  .service-item {
+    background: linear-gradient(135deg, #f0fafa, #e6f4f4);
+    border-radius: 8px;
+    padding: 10px 12px;
+    text-align: right;
+    border-right: 3px solid var(--teal);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-direction: row-reverse;
+  }
+
+  .service-icon { font-size: 18px; flex-shrink: 0; }
+
+  .service-name {
+    font-size: 13.5px;
+    color: var(--dark);
+    font-family: 'Noto Nastaliq Urdu', serif;
+    font-weight: 600;
+    line-height: 1.4;
+  }
+
+  /* Online button */
+  .online-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: #25D366;
+    color: white;
+    text-decoration: none;
+    padding: 10px 22px;
+    border-radius: 30px;
+    font-size: 17px;
+    font-weight: 700;
+    font-family: 'Amiri', serif;
+    letter-spacing: 0.5px;
+    box-shadow: 0 4px 15px rgba(37,211,102,0.4);
+    transition: transform 0.2s, box-shadow 0.2s;
+    flex-shrink: 0;
+  }
+
+  .online-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(37,211,102,0.5);
+  }
+
+  .whatsapp-icon { font-size: 20px; }
+
+  /* Footer */
+  .footer {
+    background: var(--dark);
+    padding: 14px 40px;
+    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .footer-line {
+    width: 100px; height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold));
+  }
+
+  .footer-line.rev {
+    background: linear-gradient(90deg, var(--gold), transparent);
+  }
+
+  .footer-text {
+    color: rgba(255,255,255,0.6);
+    font-size: 13px;
+    font-family: 'Amiri', serif;
+    font-style: italic;
+  }
+
+  /* Top line dots */
+  .ornament-bar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 40px;
+    background: var(--cream);
+  }
+
+  .ornament-dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--teal);
+  }
+
+  .ornament-line {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--teal), transparent);
+  }
+
+  .ornament-diamond {
+    width: 10px; height: 10px;
+    background: var(--gold);
+    transform: rotate(45deg);
+  }
+</style>
+</head>
+<body>
+<div class="flyer">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="header-pattern"></div>
+    <div class="header-top">Top Neurosurgeon — Faisalabad & Pakistan</div>
+    <div class="bismillah">
+      <span>بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْم</span>
+    </div>
+    <div class="header-main">
+      <div class="specialty-badge">مشاورت برائے دماغ و ریڑھ کی ہڈی</div>
+      <div class="doctor-name">پروفیسر ڈاکٹر ناظر حسین</div>
+      <div class="doctor-title">نیورو سرجن (ماہر دماغ و اعصاب)</div>
+      <div class="experience-strip">
+        <span class="star">⭐</span>
+        <span class="exp-text">۲۵ سال سے زائد کا تجربہ — ہزاروں مریضوں کا اعتماد</span>
+        <span class="star">⭐</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="gold-divider"></div>
+
+  <!-- ORNAMENT -->
+  <div class="ornament-bar">
+    <div class="ornament-line"></div>
+    <div class="ornament-dot"></div>
+    <div class="ornament-diamond"></div>
+    <div class="ornament-dot"></div>
+    <div class="ornament-line"></div>
+  </div>
+
+  <!-- BODY -->
+  <div class="body">
+
+    <!-- Info Grid -->
+    <div class="info-grid">
+      <div class="info-card">
+        <span class="card-icon">🕒</span>
+        <span class="card-label">اوقاتِ ملاقات</span>
+        <div class="card-value">پیر تا ہفتہ</div>
+        <div class="card-sub">دوپہر ۳ بجے — شام ۶ بجے</div>
+      </div>
+      <div class="info-card gold-top">
+        <span class="card-icon">🏥</span>
+        <span class="card-label">مقامِ ملاقات</span>
+        <div class="card-value">فیصل ہسپتال</div>
+        <div class="card-sub">نئی بلڈنگ، کینال روڈ فیصل آباد</div>
+      </div>
+    </div>
+
+    <!-- Fee -->
+    <div class="fee-card">
+      <span class="fee-label">فیسِ مشاورت</span>
+      <div class="fee-amount">₨ 3,000/-</div>
+      <div class="fee-note">فی مریض</div>
+    </div>
+
+    <!-- Services Section -->
+    <div class="services-section">
+      <div class="section-title">🩺 خدمات — پروفیسر ڈاکٹر ناظر حسین کی طبی سہولیات</div>
+      <div class="services-grid">
+        <div class="service-item"><span class="service-icon">🧠</span><span class="service-name">دماغی رسولی کا علاج</span></div>
+        <div class="service-item"><span class="service-icon">🦴</span><span class="service-name">ریڑھ کی ہڈی کی سرجری</span></div>
+        <div class="service-item"><span class="service-icon">💉</span><span class="service-name">دماغی چوٹ کا علاج</span></div>
+        <div class="service-item"><span class="service-icon">🩸</span><span class="service-name">دماغی فالج (Stroke)</span></div>
+        <div class="service-item"><span class="service-icon">⚡</span><span class="service-name">مرگی کا علاج</span></div>
+        <div class="service-item"><span class="service-icon">🔬</span><span class="service-name">اعصابی درد (Neuralgia)</span></div>
+        <div class="service-item"><span class="service-icon">🫀</span><span class="service-name">کمر اور گردن کا درد</span></div>
+        <div class="service-item"><span class="service-icon">💧</span><span class="service-name">ہائیڈروسیفالس</span></div>
+        <div class="service-item"><span class="service-icon">🧬</span><span class="service-name">پارکنسن کا علاج</span></div>
+        <div class="service-item"><span class="service-icon">🦠</span><span class="service-name">دماغی انفیکشن</span></div>
+        <div class="service-item"><span class="service-icon">🔩</span><span class="service-name">Disc Prolapse سرجری</span></div>
+        <div class="service-item"><span class="service-icon">🩺</span><span class="service-name">اعصابی نظام مشاورت</span></div>
+      </div>
+    </div>
+
+    <!-- How to book -->
+    <div class="booking-section">
+      <div class="section-title">📋 ملاقات کا طریقہ — واٹس ایپ پر بھیجیں:</div>
+      <div class="booking-steps">
+        <div class="step">
+          <div class="step-num">۱</div>
+          <div class="step-text">مریض کا مکمل نام</div>
+        </div>
+        <div class="step">
+          <div class="step-num">۲</div>
+          <div class="step-text">واٹس ایپ نمبر</div>
+        </div>
+        <div class="step">
+          <div class="step-num">۳</div>
+          <div class="step-text">ملاقات کا مطلوبہ دن</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Contact -->
+    <div class="contact-row">
+      <div class="contact-card">
+        <div class="contact-icon">📱</div>
+        <span class="contact-label">ڈاکٹر صاحب سے رابطہ</span>
+        <div class="contact-number">0300-9661952</div>
+        <div class="contact-who">پروفیسر ڈاکٹر ناظر حسین</div>
+      </div>
+      <div class="contact-card gold-border">
+        <div class="contact-icon">☎️</div>
+        <span class="contact-label">ہسپتال سے رابطہ</span>
+        <div class="contact-number">(041) 5471397</div>
+        <div class="contact-who">فیصل ہسپتال</div>
+      </div>
+    </div>
+
+    <!-- Online consultation -->
+    <div class="online-banner">
+      <div class="online-text">
+        <span class="online-title">آن لائن مشاورت — واٹس ایپ ویڈیو کال</span>
+        <span class="online-sub">ابھی بٹن دبائیں اور آن لائن مشاورت بک کریں</span>
+      </div>
+      <a href="https://wa.me/923009661952?text=I%20need%20online%20consultation" target="_blank" class="online-btn">
+        <span class="whatsapp-icon">💬</span>
+        Online Consultation
+      </a>
+    </div>
+
+  </div>
+
+  <!-- ORNAMENT -->
+  <div class="ornament-bar" style="background: var(--dark);">
+    <div class="ornament-line" style="background: linear-gradient(90deg, transparent, rgba(200,150,12,0.5), transparent);"></div>
+    <div class="ornament-diamond"></div>
+    <div class="ornament-line" style="background: linear-gradient(90deg, transparent, rgba(200,150,12,0.5), transparent);"></div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <div class="footer-line"></div>
+    <div class="footer-text">صحت مند رہیں — اللہ آپ کا حامی و ناصر ہو</div>
+    <div class="footer-line rev"></div>
+  </div>
+
+</div>
+</body>
+</html>
